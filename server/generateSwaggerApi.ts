@@ -17,6 +17,7 @@ const outputFile = './swagger_output.json';
 const endpointsFiles = [
   './routes/userRoutes.ts',
   './routes/competitionRoutes.ts',
+  './routes/competitionDataRoutes.ts',
 ];
 
 const m2sOptions = { props: ['identificator'] };
@@ -62,6 +63,9 @@ const doc = {
     },
     {
       name: 'Competitions',
+    },
+    {
+      name: 'Competition Data',
     },
   ],
   securityDefinitions: {

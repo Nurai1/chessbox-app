@@ -13,11 +13,25 @@ export const competitionDataRouter = express.Router();
 
 competitionDataRouter.post(
   '/uploadBanner/:competitionId',
-  // #swagger.description = 'Загрузка баннера для соревнования из Postman.'
+  // #swagger.description = 'Загрузить постер соревнования. Укажите competitionId и выберите файл в поле banner.'
+  /* #swagger.requestBody = {
+       required: true,
+       content: {
+         'multipart/form-data': {
+           schema: {
+             type: 'object',
+             required: ['banner'],
+             properties: {
+               banner: { type: 'string', format: 'binary', description: 'Файл постера соревнования' }
+             }
+           }
+         }
+       }
+  } */
   upload.single('banner'),
   /* #swagger.responses[200] = {
-            description: 'Competition Banner successfully created.',
-            schema: { message: "string" }
+            description: 'Постер соревнования загружен.',
+            schema: { message: "Image uploaded successfully" }
     } */
   // UserController.allowIfLoggedin,
   // UserController.grantAccessACTIONS.createAny, RESOURCES.COMPETITION),
@@ -28,8 +42,12 @@ competitionDataRouter.get(
   '/competitionBanner/:competitionId',
   // #swagger.description = 'Получить баннер соревнования'
   /* #swagger.responses[200] = {
-            description: 'Competition Banner successfully created.',
-            schema: { message: "string" }
+            description: 'Изображение постера соревнования.',
+            content: {
+              'image/jpeg': {
+                schema: { type: 'string', format: 'binary' }
+              }
+            }
     } */
   // UserController.allowIfLoggedin,
   // UserController.grantAccessACTIONS.createAny, RESOURCES.COMPETITION),
