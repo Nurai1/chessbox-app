@@ -141,7 +141,7 @@ export const CompetitionPayment: FC<CompetitionPaymentPropsType> = ({ price, onC
 					</span>
 				</div>
 				<div className='flex items-center justify-center'>
-					<a href='/public/для оплаты.docx' download className='underline transition hover:opacity-70'>
+					<a href='/для оплаты.docx' download className='underline transition hover:opacity-70'>
 						{t('downloadInfo')}
 					</a>
 				</div>
