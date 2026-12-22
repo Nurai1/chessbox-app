@@ -369,7 +369,7 @@ export const getUsers = async (
   );
 
   const allFilters = [
-    { emailConfirmed: true },
+    { emailConfirmed: { $ne: false } },
     ageTo && {
       birthDate: { $gte: new Date(ageToDate) },
     },
